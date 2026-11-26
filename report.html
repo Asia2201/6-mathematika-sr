@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Крок 4: Звіт та оцінка — Самостійна робота (6 клас)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <span class="badge" id="header-student-info">Математика • 6 клас</span>
+                <div class="timer-box">📊 Фінальний звіт</div>
+            </div>
+            <h1>Крок 4. Результати самостійної роботи та завантаження звіту</h1>
+            <p class="subtitle">Детальна статистика балів, шкільна оцінка за 12-бальною шкалою та час виконання кожного завдання</p>
+        </div>
+    </header>
+
+    <div class="stepper-bar">
+        <div class="container steps">
+            <a href="index.html" class="step done">1. ПІБ та варіант</a>
+            <a href="tasks1-3.html" class="step done">2. Завдання 1–3</a>
+            <a href="tasks4-6.html" class="step done">3. Завдання 4–6</a>
+            <a href="report.html" class="step active">4. Звіт та оцінка</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="card">
+            <h2>Картка результатів учня</h2>
+            <p style="font-size: 1.05rem; margin-bottom: 6px;">
+                <strong>Учень (ПІБ):</strong> <span id="rep-name">—</span> &nbsp;|&nbsp;
+                <strong>Клас:</strong> <span id="rep-class">—</span> &nbsp;|&nbsp;
+                <strong>Варіант:</strong> <span id="rep-variant">1</span>
+            </p>
+            <p style="font-size: 0.92rem; color: var(--muted);">
+                <strong>Дата та час формування звіту:</strong> <span id="rep-date">—</span>
+            </p>
+
+            <div class="report-summary">
+                <div class="stat-card">
+                    <div class="stat-value"><span id="rep-total-18">0</span> / 18</div>
+                    <div class="stat-label">Набрано балів за роботу</div>
+                </div>
+                <div class="stat-card" style="background: #dcfce7; border-color: #86efac;">
+                    <div class="stat-value" style="color: #15803d;"><span id="rep-grade-12">1</span> / 12</div>
+                    <div class="stat-label">Шкільна оцінка</div>
+                </div>
+                <div class="stat-card" style="background: #fef3c7; border-color: #fde047;">
+                    <div class="stat-value" style="color: #b45309;" id="rep-total-time">00:00</div>
+                    <div class="stat-label">Загальний час роботи</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 18px; margin-bottom: 8px; color: #0f172a;">Деталізація виконання по кожному завданню</h3>
+            <div style="overflow-x: auto;">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Завдання</th>
+                            <th>Відповіді учня</th>
+                            <th>Набрано балів</th>
+                            <th>Макс. балів</th>
+                            <th>Витрачений час</th>
+                        </tr>
+                    </thead>
+                    <tbody id="report-tbody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 22px;">
+                <button type="button" id="download-html-btn" class="btn btn-success">📥 Завантажити звіт (HTML-файл)</button>
+                <button type="button" id="download-txt-btn" class="btn">📄 Завантажити звіт (TXT-файл)</button>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="tasks4-6.html" class="btn btn-secondary">← Повернутися до завдань 4–6</a>
+                <a href="index.html" class="btn btn-secondary">На початок (Сторінка 1)</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">Інтерактивна самостійна робота з математики • 6 клас</div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHeaderBadge();
+            const s = loadState();
+
+            const studentName = s.studentName || 'Не вказано';
+            const studentClass = s.studentClass || '6-А';
+            const variant = s.variant || '1';
+            const nowStr = new Date().toLocaleString('uk-UA');
+
+            const sc1 = Number(s.scores.t1) || 0;
+            const sc2 = Number(s.scores.t2) || 0;
+            const sc3 = Number(s.scores.t3) || 0;
+            const sc4 = Number(s.scores.t4) || 0;
+            const sc5 = Number(s.scores.t5) || 0;
+            const sc6 = Number(s.scores.t6) || 0;
+
+            const total18 = Number((sc1 + sc2 + sc3 + sc4 + sc5 + sc6).toFixed(2));
+            const grade12 = convert18To12(total18);
+
+            const tmP1 = Math.floor(Number(s.times.page1) || 0);
+            const tm1 = Math.floor(Number(s.times.t1) || 0);
+            const tm2 = Math.floor(Number(s.times.t2) || 0);
+            const tm3 = Math.floor(Number(s.times.t3) || 0);
+            const tm4 = Math.floor(Number(s.times.t4) || 0);
+            const tm5 = Math.floor(Number(s.times.t5) || 0);
+            const tm6 = Math.floor(Number(s.times.t6) || 0);
+            const tmTasksSum = tm1 + tm2 + tm3 + tm4 + tm5 + tm6;
+            const tmGrandTotal = tmP1 + tmTasksSum;
+
+            document.getElementById('rep-name').textContent = studentName;
+            document.getElementById('rep-class').textContent = studentClass;
+            document.getElementById('rep-variant').textContent = variant;
+            document.getElementById('rep-date').textContent = nowStr;
+
+            document.getElementById('rep-total-18').textContent = total18;
+            document.getElementById('rep-grade-12').textContent = grade12;
+            document.getElementById('rep-total-time').textContent = formatSeconds(tmGrandTotal);
+
+            const rowsData = [
+                {
+                    title: 'Завдання 1. Перетворення звичайних дробів у десяткові',
+                    ans: `а) ${s.answers.t1_a || '—'}; б) ${s.answers.t1_b || '—'}; в) ${s.answers.t1_c || '—'}; г) ${s.answers.t1_d || '—'}`,
+                    score: sc1,
+                    max: 2,
+                    time: formatSeconds(tm1)
+                },
+                {
+                    title: 'Завдання 2. Нескінченний дріб та десяткове наближення',
+                    ans: `а) ${s.answers.t2_a || '—'}; б) ${s.answers.t2_b || '—'}`,
+                    score: sc2,
+                    max: 2,
+                    time: formatSeconds(tm2)
+                },
+                {
+                    title: 'Завдання 3. Дріб від числа та число за його дробом',
+                    ans: `а) ${s.answers.t3_a || '—'}; б) ${s.answers.t3_b || '—'}`,
+                    score: sc3,
+                    max: 3,
+                    time: formatSeconds(tm3)
+                },
+                {
+                    title: 'Завдання 4. Обчислення значення виразу',
+                    ans: s.answers.t4 || '—',
+                    score: sc4,
+                    max: 4,
+                    time: formatSeconds(tm4)
+                },
+                {
+                    title: 'Завдання 5. Складне рівняння',
+                    ans: s.answers.t5 || '—',
+                    score: sc5,
+                    max: 3,
+                    time: formatSeconds(tm5)
+                },
+                {
+                    title: 'Завдання 6. Текстова задача (дроби та відсотки)',
+                    ans: s.answers.t6 || '—',
+                    score: sc6,
+                    max: 4,
+                    time: formatSeconds(tm6)
+                }
+            ];
+
+            const tbody = document.getElementById('report-tbody');
+            tbody.innerHTML = '';
+
+            rowsData.forEach(r => {
+                const tr = document.createElement('tr');
+                let cls = 'status-zero';
+                if (r.score === r.max) cls = 'status-ok';
+                else if (r.score > 0) cls = 'status-partial';
+
+                tr.innerHTML = `
+                    <td>${r.title}</td>
+                    <td><code>${escapeHtml(r.ans)}</code></td>
+                    <td class="${cls}">${r.score}</td>
+                    <td>${r.max}</td>
+                    <td><strong>${r.time}</strong></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const trSum = document.createElement('tr');
+            trSum.style.fontWeight = 'bold';
+            trSum.style.background = '#f8fafc';
+            trSum.innerHTML = `
+                <td>РАЗОМ ЗА ЗАВДАННЯ 1–6 (+ ознайомлення: ${formatSeconds(tmP1)})</td>
+                <td>Шкільна оцінка: ${grade12} з 12 балів</td>
+                <td>${total18}</td>
+                <td>18</td>
+                <td>${formatSeconds(tmGrandTotal)}</td>
+            `;
+            tbody.appendChild(trSum);
+
+            function escapeHtml(text) {
+                return String(text)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+            }
+
+            function sanitizeFilename(name) {
+                return name.replace(/[^a-zA-Zа-яА-ЯіІїЇєЄґҐ0-9_-]/g, '_') || 'Uchen';
+            }
+
+            function downloadFile(content, filename, mimeType) {
+                const blob = new Blob([content], { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            // Завантаження HTML-звіту
+            document.getElementById('download-html-btn').addEventListener('click', () => {
+                const tableRowsHtml = rowsData.map(r => `
+                    <tr>
+                        <td>${r.title}</td>
+                        <td>${escapeHtml(r.ans)}</td>
+                        <td><strong>${r.score} / ${r.max}</strong></td>
+                        <td>${r.time}</td>
+                    </tr>
+                `).join('');
+
+                const reportHtml = `<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Звіт — ${escapeHtml(studentName)}</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; padding: 30px; color: #1e293b; max-width: 820px; margin: auto; }
+  h1 { color: #1e3a8a; border-bottom: 2px solid #2563eb; padding-bottom: 8px; }
+  .info { background: #eff6ff; padding: 16px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #2563eb; }
+  .grade { font-size: 1.25rem; font-weight: bold; color: #15803d; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+  th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+  th { background: #f1f5f9; }
+</style>
+</head>
+<body>
+  <h1>Звіт про виконання самостійної роботи (6 клас)</h1>
+  <p><strong>Тема:</strong> «Множення та ділення звичайних дробів. Перетворення звичайного дробу в десятковий. Десяткові наближення»</p>
+  <div class="info">
+    <p><strong>Учень (ПІБ):</strong> ${escapeHtml(studentName)} &nbsp;|&nbsp; <strong>Клас:</strong> ${escapeHtml(studentClass)} &nbsp;|&nbsp; <strong>Варіант:</strong> ${variant}</p>
+    <p><strong>Дата формування звіту:</strong> ${nowStr}</p>
+    <p class="grade">Результат: ${total18} з 18 балів &nbsp;•&nbsp; Шкільна оцінка: ${grade12} з 12 балів</p>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Завдання</th>
+        <th>Відповіді учня</th>
+        <th>Бали</th>
+        <th>Витрачений час</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${tableRowsHtml}
+      <tr style="background: #f8fafc; font-weight: bold;">
+        <td colspan="2">РАЗОМ (включно з часом реєстрації ${formatSeconds(tmP1)})</td>
+        <td>${total18} / 18 (Оцінка: ${grade12})</td>
+        <td>${formatSeconds(tmGrandTotal)}</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>`;
+                downloadFile(reportHtml, `Zvit_SR_Droby_${sanitizeFilename(studentName)}.html`, 'text/html;charset=utf-8');
+            });
+
+            // Завантаження TXT-звіту
+            document.getElementById('download-txt-btn').addEventListener('click', () => {
+                const lines = [
+                    '====================================================================',
+                    'ЗВІТ ПРО ВИКОНАННЯ САМОСТІЙНОЇ РОБОТИ (МАТЕМАТИКА, 6 КЛАС)',
+                    '====================================================================',
+                    `Учень (ПІБ): ${studentName}`,
+                    `Клас: ${studentClass} | Варіант: ${variant}`,
+                    `Дата формування: ${nowStr}`,
+                    '--------------------------------------------------------------------',
+                    ...rowsData.map(r => `${r.title}\n   Відповідь: ${r.ans}\n   Бали: ${r.score} / ${r.max} | Витрачений час: ${r.time}`),
+                    '--------------------------------------------------------------------',
+                    `Час на реєстрацію (Сторінка 1): ${formatSeconds(tmP1)}`,
+                    `ЗАГАЛЬНИЙ ЧАС ВИКОНАННЯ: ${formatSeconds(tmGrandTotal)}`,
+                    `НАБРАНО БАЛІВ: ${total18} з 18`,
+                    `ШКІЛЬНА ОЦІНКА: ${grade12} з 12 балів`,
+                    '===================================================================='
+                ];
+                downloadFile(lines.join('\n'), `Zvit_SR_Droby_${sanitizeFilename(studentName)}.txt`, 'text/plain;charset=utf-8');
+            });
+        });
+    </script>
+</body>
+</html>

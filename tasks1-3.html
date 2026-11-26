@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Крок 2: Завдання 1–3 — Самостійна робота (6 клас)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <span class="badge" id="header-student-info">Математика • 6 клас</span>
+                <div class="timer-box">⏱ Загальний час (Завдання 1–3): <span id="page-timer">00:00</span></div>
+            </div>
+            <h1>Крок 2. Завдання 1–3 (<span id="variant-heading">Варіант 1</span>)</h1>
+            <p class="subtitle">Натисни на блок завдання, щоб активувати його таймер. Після заповнення натисни «Зберегти та перевірити завдання 1–3».</p>
+        </div>
+    </header>
+
+    <div class="stepper-bar">
+        <div class="container steps">
+            <a href="index.html" class="step done">1. ПІБ та варіант</a>
+            <a href="tasks1-3.html" class="step active">2. Завдання 1–3</a>
+            <a href="tasks4-6.html" class="step">3. Завдання 4–6</a>
+            <a href="report.html" class="step">4. Звіт та оцінка</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="card">
+            <!-- ЗАВДАННЯ 1 -->
+            <div class="task-card" id="card-t1">
+                <div class="task-header">
+                    <span class="task-title">Завдання 1. Перетворення звичайних дробів у десяткові</span>
+                    <div class="task-meta">
+                        <span class="points-badge">Макс. 2 бали</span>
+                        <span class="task-timer-pill" id="timer-pill-t1">⏱ Час: <span id="timer-t1">00:00</span></span>
+                    </div>
+                </div>
+                <p>Перетворіть звичайні дроби у скінченні або нескінченні періодичні десяткові дроби. Період записуйте в дужках, наприклад: <code>0,2(3)</code> або <code>4,(12)</code>.</p>
+
+                <!-- Варіант 1 -->
+                <div class="sub-grid variant-1-block">
+                    <div class="sub-item">
+                        <label for="v1-t1-a">а) <span class="frac"><span>7</span><span>8</span></span> =</label>
+                        <input type="text" id="v1-t1-a" class="ans-input" placeholder="Введи десятковий дріб">
+                    </div>
+                    <div class="sub-item">
+                        <label for="v1-t1-b">б) 3<span class="frac"><span>9</span><span>20</span></span> =</label>
+                        <input type="text" id="v1-t1-b" class="ans-input" placeholder="Введи десятковий дріб">
+                    </div>
+                    <div class="sub-item">
+                        <label for="v1-t1-c">в) <span class="frac"><span>5</span><span>12</span></span> =</label>
+                        <input type="text" id="v1-t1-c" class="ans-input" placeholder="Наприклад: 0,2(3)">
+                    </div>
+                    <div class="sub-item">
+                        <label for="v1-t1-d">г) 1<span class="frac"><span>4</span><span>11</span></span> =</label>
+                        <input type="text" id="v1-t1-d" class="ans-input" placeholder="Наприклад: 4,(12)">
+                    </div>
+                </div>
+
+                <!-- Варіант 2 -->
+                <div class="sub-grid variant-2-block hidden">
+                    <div class="sub-item">
+                        <label for="v2-t1-a">а) <span class="frac"><span>5</span><span>16</span></span> =</label>
+                        <input type="text" id="v2-t1-a" class="ans-input" placeholder="Введи десятковий дріб">
+                    </div>
+                    <div class="sub-item">
+                        <label for="v2-t1-b">б) 2<span class="frac"><span>13</span><span>25</span></span> =</label>
+                        <input type="text" id="v2-t1-b" class="ans-input" placeholder="Введи десятковий дріб">
+                    </div>
+                    <div class="sub-item">
+                        <label for="v2-t1-c">в) <span class="frac"><span>7</span><span>15</span></span> =</label>
+                        <input type="text" id="v2-t1-c" class="ans-input" placeholder="Наприклад: 0,2(3)">
+                    </div>
+                    <div class="sub-item">
+                        <label for="v2-t1-d">г) 3<span class="frac"><span>5</span><span>11</span></span> =</label>
+                        <input type="text" id="v2-t1-d" class="ans-input" placeholder="Наприклад: 4,(12)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЗАВДАННЯ 2 -->
+            <div class="task-card" id="card-t2">
+                <div class="task-header">
+                    <span class="task-title">Завдання 2. Нескінченний дріб та його десяткове наближення</span>
+                    <div class="task-meta">
+                        <span class="points-badge">Макс. 2 бали</span>
+                        <span class="task-timer-pill" id="timer-pill-t2">⏱ Час: <span id="timer-t2">00:00</span></span>
+                    </div>
+                </div>
+                <p>Перетворіть дріб у десятковий та знайдіть його десяткове наближення із вказаною точністю (за правилом округлення):</p>
+
+                <!-- Варіант 1 -->
+                <div class="sub-grid variant-1-block">
+                    <div class="sub-item">
+                        <label for="v1-t2-a">а) <span class="frac"><span>5</span><span>7</span></span> ≈ (до сотих)</label>
+                        <input type="text" id="v1-t2-a" class="ans-input" placeholder="Наприклад: 0,34">
+                    </div>
+                    <div class="sub-item">
+                        <label for="v1-t2-b">б) 2<span class="frac"><span>4</span><span>9</span></span> ≈ (до тисячних)</label>
+                        <input type="text" id="v1-t2-b" class="ans-input" placeholder="Наприклад: 5,128">
+                    </div>
+                </div>
+
+                <!-- Варіант 2 -->
+                <div class="sub-grid variant-2-block hidden">
+                    <div class="sub-item">
+                        <label for="v2-t2-a">а) <span class="frac"><span>4</span><span>7</span></span> ≈ (до сотих)</label>
+                        <input type="text" id="v2-t2-a" class="ans-input" placeholder="Наприклад: 0,34">
+                    </div>
+                    <div class="sub-item">
+                        <label for="v2-t2-b">б) 1<span class="frac"><span>5</span><span>9</span></span> ≈ (до тисячних)</label>
+                        <input type="text" id="v2-t2-b" class="ans-input" placeholder="Наприклад: 5,128">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЗАВДАННЯ 3 -->
+            <div class="task-card" id="card-t3">
+                <div class="task-header">
+                    <span class="task-title">Завдання 3. Знаходження дробу від числа та числа за його дробом</span>
+                    <div class="task-meta">
+                        <span class="points-badge">Макс. 3 бали</span>
+                        <span class="task-timer-pill" id="timer-pill-t3">⏱ Час: <span id="timer-t3">00:00</span></span>
+                    </div>
+                </div>
+
+                <!-- Варіант 1 -->
+                <div class="sub-grid variant-1-block">
+                    <div class="sub-item">
+                        <label for="v1-t3-a">а) Знайдіть <span class="frac"><span>5</span><span>12</span></span> від числа 144:</label>
+                        <input type="text" id="v1-t3-a" class="ans-input" placeholder="Введи число">
+                    </div>
+                    <div class="sub-item">
+                        <label for="v1-t3-b">б) Знайдіть число, <span class="frac"><span>7</span><span>15</span></span> якого дорівнюють 84:</label>
+                        <input type="text" id="v1-t3-b" class="ans-input" placeholder="Введи число">
+                    </div>
+                </div>
+
+                <!-- Варіант 2 -->
+                <div class="sub-grid variant-2-block hidden">
+                    <div class="sub-item">
+                        <label for="v2-t3-a">а) Знайдіть <span class="frac"><span>7</span><span>16</span></span> від числа 192:</label>
+                        <input type="text" id="v2-t3-a" class="ans-input" placeholder="Введи число">
+                    </div>
+                    <div class="sub-item">
+                        <label for="v2-t3-b">б) Знайдіть число, <span class="frac"><span>9</span><span>14</span></span> якого дорівнюють 108:</label>
+                        <input type="text" id="v2-t3-b" class="ans-input" placeholder="Введи число">
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button type="button" id="save-page2-btn" class="btn btn-success">💾 Зберегти та перевірити завдання 1–3</button>
+            </div>
+
+            <div id="page2-feedback" class="alert hidden"></div>
+
+            <div class="nav-buttons">
+                <a href="index.html" class="btn btn-secondary">← Назад (ПІБ та варіант)</a>
+                <button type="button" id="next-to-page3-btn" class="btn">Далі: Завдання 4–6 →</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">Інтерактивна самостійна робота з математики • 6 клас</div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHeaderBadge();
+            const state = loadState();
+            const v = state.variant === '2' ? '2' : '1';
+
+            document.getElementById('variant-heading').textContent = `Варіант ${v}`;
+
+            document.querySelectorAll('.variant-1-block').forEach(el => {
+                el.classList.toggle('hidden', v !== '1');
+            });
+            document.querySelectorAll('.variant-2-block').forEach(el => {
+                el.classList.toggle('hidden', v !== '2');
+            });
+
+            const prefix = `v${v}-`;
+            const fieldMap = {
+                t1_a: `${prefix}t1-a`,
+                t1_b: `${prefix}t1-b`,
+                t1_c: `${prefix}t1-c`,
+                t1_d: `${prefix}t1-d`,
+                t2_a: `${prefix}t2-a`,
+                t2_b: `${prefix}t2-b`,
+                t3_a: `${prefix}t3-a`,
+                t3_b: `${prefix}t3-b`
+            };
+
+            for (const [key, domId] of Object.entries(fieldMap)) {
+                const inp = document.getElementById(domId);
+                if (inp && state.answers[key]) {
+                    inp.value = state.answers[key];
+                }
+            }
+
+            const timerMgr = initTaskTimers(['t1', 't2', 't3'], 't1');
+
+            function evaluatePage2(showFeedback = true) {
+                timerMgr.flush();
+                const s = loadState();
+
+                for (const [key, domId] of Object.entries(fieldMap)) {
+                    const inp = document.getElementById(domId);
+                    s.answers[key] = inp ? inp.value.trim() : '';
+                }
+
+                let scoreT1 = 0;
+                let scoreT2 = 0;
+                let scoreT3 = 0;
+
+                if (v === '1') {
+                    if (isNumericEqual(s.answers.t1_a, 0.875, 1e-5)) scoreT1 += 0.5;
+                    if (isNumericEqual(s.answers.t1_b, 3.45, 1e-5)) scoreT1 += 0.5;
+                    const c1 = normalizePeriodic(s.answers.t1_c);
+                    if (c1 === '0.41(6)' || c1 === '0.416(6)') scoreT1 += 0.5;
+                    const d1 = normalizePeriodic(s.answers.t1_d);
+                    if (d1 === '1.(36)' || d1 === '1.36(36)') scoreT1 += 0.5;
+
+                    if (isNumericEqual(s.answers.t2_a, 0.71, 1e-4)) scoreT2 += 1;
+                    if (isNumericEqual(s.answers.t2_b, 2.444, 1e-5)) scoreT2 += 1;
+
+                    if (isNumericEqual(s.answers.t3_a, 60, 1e-4)) scoreT3 += 1.5;
+                    if (isNumericEqual(s.answers.t3_b, 180, 1e-4)) scoreT3 += 1.5;
+                } else {
+                    if (isNumericEqual(s.answers.t1_a, 0.3125, 1e-6)) scoreT1 += 0.5;
+                    if (isNumericEqual(s.answers.t1_b, 2.52, 1e-5)) scoreT1 += 0.5;
+                    const c2 = normalizePeriodic(s.answers.t1_c);
+                    if (c2 === '0.4(6)' || c2 === '0.46(6)') scoreT1 += 0.5;
+                    const d2 = normalizePeriodic(s.answers.t1_d);
+                    if (d2 === '3.(45)' || d2 === '3.45(45)') scoreT1 += 0.5;
+
+                    if (isNumericEqual(s.answers.t2_a, 0.57, 1e-4)) scoreT2 += 1;
+                    if (isNumericEqual(s.answers.t2_b, 1.556, 1e-5)) scoreT2 += 1;
+
+                    if (isNumericEqual(s.answers.t3_a, 84, 1e-4)) scoreT3 += 1.5;
+                    if (isNumericEqual(s.answers.t3_b, 168, 1e-4)) scoreT3 += 1.5;
+                }
+
+                s.scores.t1 = scoreT1;
+                s.scores.t2 = scoreT2;
+                s.scores.t3 = scoreT3;
+                s.checkedPage2 = true;
+                saveState(s);
+
+                if (showFeedback) {
+                    const sum2 = scoreT1 + scoreT2 + scoreT3;
+                    const fb = document.getElementById('page2-feedback');
+                    fb.classList.remove('hidden', 'alert-success', 'alert-warning');
+                    fb.classList.add(sum2 === 7 ? 'alert-success' : 'alert-warning');
+                    fb.innerHTML = `✅ Відповіді збережено! Результат за завдання 1–3: <strong>${sum2} з 7 балів</strong> (Завдання 1: ${scoreT1}/2 б., Завдання 2: ${scoreT2}/2 б., Завдання 3: ${scoreT3}/3 б.).`;
+                }
+            }
+
+            Object.values(fieldMap).forEach(domId => {
+                const inp = document.getElementById(domId);
+                if (inp) {
+                    inp.addEventListener('change', () => evaluatePage2(false));
+                }
+            });
+
+            document.getElementById('save-page2-btn').addEventListener('click', () => {
+                evaluatePage2(true);
+            });
+
+            document.getElementById('next-to-page3-btn').addEventListener('click', () => {
+                evaluatePage2(false);
+                window.location.href = 'tasks4-6.html';
+            });
+        });
+    </script>
+</body>
+</html>

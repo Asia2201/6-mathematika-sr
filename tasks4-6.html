@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Крок 3: Завдання 4–6 — Самостійна робота (6 клас)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <span class="badge" id="header-student-info">Математика • 6 клас</span>
+                <div class="timer-box">⏱ Загальний час (Завдання 4–6): <span id="page-timer">00:00</span></div>
+            </div>
+            <h1>Крок 3. Завдання 4–6 (<span id="variant-heading">Варіант 1</span>)</h1>
+            <p class="subtitle">Виконай обчислення в зошиті та впиши кінцеві відповіді у відповідні поля. Натисни «Зберегти та перевірити завдання 4–6».</p>
+        </div>
+    </header>
+
+    <div class="stepper-bar">
+        <div class="container steps">
+            <a href="index.html" class="step done">1. ПІБ та варіант</a>
+            <a href="tasks1-3.html" class="step done">2. Завдання 1–3</a>
+            <a href="tasks4-6.html" class="step active">3. Завдання 4–6</a>
+            <a href="report.html" class="step">4. Звіт та оцінка</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="card">
+            <!-- ЗАВДАННЯ 4 -->
+            <div class="task-card" id="card-t4">
+                <div class="task-header">
+                    <span class="task-title">Завдання 4. Обчислення значення виразу (достатній та високий рівень)</span>
+                    <div class="task-meta">
+                        <span class="points-badge">Макс. 4 бали</span>
+                        <span class="task-timer-pill" id="timer-pill-t4">⏱ Час: <span id="timer-t4">00:00</span></span>
+                    </div>
+                </div>
+                <p>Обчисліть значення виразу (відповідь можна записати десятковим дробом, звичайним дробом <code>5/4</code> або мішаним числом <code>1 1/4</code>):</p>
+
+                <!-- Варіант 1 -->
+                <div class="variant-1-block">
+                    <div class="math-expr">
+                        (4<span class="frac"><span>1</span><span>6</span></span> &minus; 2<span class="frac"><span>3</span><span>4</span></span>) : 1<span class="frac"><span>7</span><span>10</span></span> + 1<span class="frac"><span>2</span><span>3</span></span> &middot; 0,9
+                    </div>
+                    <div class="form-group">
+                        <label for="v1-t4">Відповідь до завдання 4:</label>
+                        <input type="text" id="v1-t4" class="input-field" placeholder="Введи відповідь (наприклад: 1,5 або 1 1/2)">
+                    </div>
+                </div>
+
+                <!-- Варіант 2 -->
+                <div class="variant-2-block hidden">
+                    <div class="math-expr">
+                        (5<span class="frac"><span>1</span><span>4</span></span> &minus; 3<span class="frac"><span>5</span><span>6</span></span>) : 1<span class="frac"><span>5</span><span>12</span></span> + 1<span class="frac"><span>1</span><span>4</span></span> &middot; 1,2
+                    </div>
+                    <div class="form-group">
+                        <label for="v2-t4">Відповідь до завдання 4:</label>
+                        <input type="text" id="v2-t4" class="input-field" placeholder="Введи відповідь (наприклад: 1,4 або 1 2/5)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЗАВДАННЯ 5 -->
+            <div class="task-card" id="card-t5">
+                <div class="task-header">
+                    <span class="task-title">Завдання 5. Розв’язування складного рівняння</span>
+                    <div class="task-meta">
+                        <span class="points-badge">Макс. 3 бали</span>
+                        <span class="task-timer-pill" id="timer-pill-t5">⏱ Час: <span id="timer-t5">00:00</span></span>
+                    </div>
+                </div>
+                <p>Знайдіть корінь рівняння:</p>
+
+                <!-- Варіант 1 -->
+                <div class="variant-1-block">
+                    <div class="math-expr">
+                        2<span class="frac"><span>1</span><span>4</span></span> &middot; (x &minus; 1<span class="frac"><span>3</span><span>5</span></span>) + 0,65 = 2
+                    </div>
+                    <div class="form-group">
+                        <label for="v1-t5">Значення x =</label>
+                        <input type="text" id="v1-t5" class="input-field" placeholder="Введи значення x (наприклад: 1,5 або 1 1/2)">
+                    </div>
+                </div>
+
+                <!-- Варіант 2 -->
+                <div class="variant-2-block hidden">
+                    <div class="math-expr">
+                        1<span class="frac"><span>4</span><span>5</span></span> &middot; (x + 2<span class="frac"><span>1</span><span>4</span></span>) &minus; 0,85 = 4,55
+                    </div>
+                    <div class="form-group">
+                        <label for="v2-t5">Значення x =</label>
+                        <input type="text" id="v2-t5" class="input-field" placeholder="Введи значення x (наприклад: 1,2 або 1 1/5)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЗАВДАННЯ 6 -->
+            <div class="task-card" id="card-t6">
+                <div class="task-header">
+                    <span class="task-title">Завдання 6. Текстова задача (звичайні дроби та відсотки)</span>
+                    <div class="task-meta">
+                        <span class="points-badge">Макс. 4 бали</span>
+                        <span class="task-timer-pill" id="timer-pill-t6">⏱ Час: <span id="timer-t6">00:00</span></span>
+                    </div>
+                </div>
+
+                <!-- Варіант 1 -->
+                <div class="variant-1-block">
+                    <p style="margin-bottom: 12px; font-size: 1.03rem;">
+                        У парку росте <strong>360</strong> дерев. Липи становлять <span class="frac"><span>5</span><span>12</span></span> усіх дерев, клени — <strong>40%</strong> решти дерев, а інші дерева — дуби. Скільки дубів росте у парку?
+                    </p>
+                    <div class="form-group">
+                        <label for="v1-t6">Відповідь (кількість дубів):</label>
+                        <input type="text" id="v1-t6" class="input-field" placeholder="Введи число">
+                    </div>
+                </div>
+
+                <!-- Варіант 2 -->
+                <div class="variant-2-block hidden">
+                    <p style="margin-bottom: 12px; font-size: 1.03rem;">
+                        Туристи за три дні пройшли <strong>180 км</strong>. Першого дня вони подолали <span class="frac"><span>4</span><span>15</span></span> усього шляху, другого дня — <strong>35%</strong> решти шляху, а третього дня — решту. Скільки кілометрів пройшли туристи третього дня?
+                    </p>
+                    <div class="form-group">
+                        <label for="v2-t6">Відповідь (кілометрів за третій день):</label>
+                        <input type="text" id="v2-t6" class="input-field" placeholder="Введи число (наприклад: 42,5)">
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button type="button" id="save-page3-btn" class="btn btn-success">💾 Зберегти та перевірити завдання 4–6</button>
+            </div>
+
+            <div id="page3-feedback" class="alert hidden"></div>
+
+            <div class="nav-buttons">
+                <a href="tasks1-3.html" class="btn btn-secondary">← Назад до завдань 1–3</a>
+                <button type="button" id="finish-work-btn" class="btn">Завершити роботу та перейти до звіту →</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">Інтерактивна самостійна робота з математики • 6 клас</div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHeaderBadge();
+            const state = loadState();
+            const v = state.variant === '2' ? '2' : '1';
+
+            document.getElementById('variant-heading').textContent = `Варіант ${v}`;
+
+            document.querySelectorAll('.variant-1-block').forEach(el => {
+                el.classList.toggle('hidden', v !== '1');
+            });
+            document.querySelectorAll('.variant-2-block').forEach(el => {
+                el.classList.toggle('hidden', v !== '2');
+            });
+
+            const prefix = `v${v}-`;
+            const fieldMap = {
+                t4: `${prefix}t4`,
+                t5: `${prefix}t5`,
+                t6: `${prefix}t6`
+            };
+
+            for (const [key, domId] of Object.entries(fieldMap)) {
+                const inp = document.getElementById(domId);
+                if (inp && state.answers[key]) {
+                    inp.value = state.answers[key];
+                }
+            }
+
+            const timerMgr = initTaskTimers(['t4', 't5', 't6'], 't4');
+
+            function evaluatePage3(showFeedback = true) {
+                timerMgr.flush();
+                const s = loadState();
+
+                for (const [key, domId] of Object.entries(fieldMap)) {
+                    const inp = document.getElementById(domId);
+                    s.answers[key] = inp ? inp.value.trim() : '';
+                }
+
+                let scoreT4 = 0;
+                let scoreT5 = 0;
+                let scoreT6 = 0;
+
+                if (v === '1') {
+                    if (isNumericEqual(s.answers.t4, 7 / 3, 1e-3)) scoreT4 = 4;
+                    if (isNumericEqual(s.answers.t5, 2.2, 1e-4)) scoreT5 = 3;
+                    if (isNumericEqual(s.answers.t6, 126, 1e-4)) scoreT6 = 4;
+                } else {
+                    if (isNumericEqual(s.answers.t4, 2.5, 1e-4)) scoreT4 = 4;
+                    if (isNumericEqual(s.answers.t5, 0.75, 1e-4)) scoreT5 = 3;
+                    if (isNumericEqual(s.answers.t6, 85.8, 1e-4)) scoreT6 = 4;
+                }
+
+                s.scores.t4 = scoreT4;
+                s.scores.t5 = scoreT5;
+                s.scores.t6 = scoreT6;
+                s.checkedPage3 = true;
+                saveState(s);
+
+                if (showFeedback) {
+                    const sum3 = scoreT4 + scoreT5 + scoreT6;
+                    const fb = document.getElementById('page3-feedback');
+                    fb.classList.remove('hidden', 'alert-success', 'alert-warning');
+                    fb.classList.add(sum3 === 11 ? 'alert-success' : 'alert-warning');
+                    fb.innerHTML = `✅ Відповіді збережено! Результат за завдання 4–6: <strong>${sum3} з 11 балів</strong> (Завдання 4: ${scoreT4}/4 б., Завдання 5: ${scoreT5}/3 б., Завдання 6: ${scoreT6}/4 б.).`;
+                }
+            }
+
+            Object.values(fieldMap).forEach(domId => {
+                const inp = document.getElementById(domId);
+                if (inp) {
+                    inp.addEventListener('change', () => evaluatePage3(false));
+                }
+            });
+
+            document.getElementById('save-page3-btn').addEventListener('click', () => {
+                evaluatePage3(true);
+            });
+
+            document.getElementById('finish-work-btn').addEventListener('click', () => {
+                evaluatePage3(false);
+                window.location.href = 'report.html';
+            });
+        });
+    </script>
+</body>
+</html>
